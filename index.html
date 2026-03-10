@@ -1,143 +1,269 @@
-<!DOCTYPE html>
-<html lang="pt-br">
+<!DOCTYPE html><html lang="pt-br">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Byakuran Shop</title>
-
-<style>
-
-body{
-font-family:Arial;
-margin:0;
-background:#f4f4f4;
-}
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Arial;background:#f4f4f4;color:#111}
 
 header{
 background:#000;
 color:white;
-padding:20px;
-text-align:center;
+padding:18px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center
 }
 
-nav{
-background:#111;
-padding:10px;
-text-align:center;
-}
+.logo{font-size:22px;font-weight:700}
 
-nav a{
+nav a{color:white;text-decoration:none;margin:0 12px;font-weight:500}
+
+.hero{
+height:340px;
+background:url("https://images.unsplash.com/photo-1528701800489-20be3c3a76a3") center/cover;
+display:flex;
+align-items:center;
+justify-content:center;
 color:white;
-margin:10px;
-text-decoration:none;
-font-weight:bold;
+text-align:center
 }
 
-.container{
-padding:30px;
+.hero h1{font-size:40px;background:rgba(0,0,0,.5);padding:20px 30px;border-radius:10px}
+
+.section{max-width:1200px;margin:auto;padding:40px}
+
+.filters{margin-bottom:25px}
+
+.filters button{
+margin-right:10px;
+padding:8px 14px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+background:#111;
+color:white
+}
+
+.grid{
 display:grid;
 grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:20px;
+gap:25px
 }
 
-.produto{
+.card{
 background:white;
 border-radius:10px;
-padding:15px;
-text-align:center;
-box-shadow:0 3px 10px rgba(0,0,0,0.1);
+overflow:hidden;
+box-shadow:0 6px 15px rgba(0,0,0,.08);
+transition:.2s
 }
 
-.produto img{
+.card:hover{transform:translateY(-4px)}
+
+.card img{width:100%;height:230px;object-fit:cover}
+
+.card-content{padding:15px}
+
+.price{font-weight:700;margin-top:6px}
+
+.buttons{display:flex;gap:8px;margin-top:12px}
+
+button{border:none;padding:8px 10px;border-radius:6px;cursor:pointer}
+
+.buy{background:#25D366;color:white;flex:1}
+
+.details{background:#111;color:white;flex:1}
+
+.product-page{
+position:fixed;
+top:0;
+left:0;
 width:100%;
-border-radius:8px;
+height:100%;
+background:white;
+display:none;
+overflow:auto;
+padding:40px
 }
 
-.preco{
-font-size:18px;
-color:#111;
-font-weight:bold;
+.product-container{
+max-width:1000px;
+margin:auto;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px
 }
 
-button{
-background:#25D366;
-color:white;
-border:none;
+.product-container img{width:100%;border-radius:10px}
+
+.review{
+background:#f0f0f0;
 padding:10px;
-border-radius:5px;
-cursor:pointer;
-margin-top:10px;
+border-radius:6px;
+margin-top:8px
 }
 
 footer{
 background:#000;
 color:white;
 text-align:center;
-padding:20px;
-margin-top:30px;
+padding:25px;
+margin-top:40px
 }
 
-</style>
-</head>
-
-<body>
-
-<header>
-<h1>Byakuran Shop</h1>
-<p>Tênis e roupas streetwear</p>
-</header>
-
+</style></head><body><header>
+<div class="logo">Byakuran Shop</div>
 <nav>
 <a href="#">Início</a>
-<a href="#">Tênis</a>
-<a href="#">Camisetas</a>
-<a href="#">Moletons</a>
+<a href="#produtos">Produtos</a>
 </nav>
+</header><section class="hero">
+<h1>Streetwear & Sneakers</h1>
+</section><section class="section" id="produtos"><h2>Produtos</h2><div class="filters">
+<button onclick="filter('all')">Todos</button>
+<button onclick="filter('tenis')">Tênis</button>
+<button onclick="filter('roupa')">Roupas</button>
+</div><div class="grid" id="products"></div></section><footer>
+© 2026 Byakuran Shop
+</footer><div class="product-page" id="productPage"><button onclick="closeProduct()">Voltar</button>
 
-<section class="container">
+<div class="product-container"><img id="pImg"><div>
+<h2 id="pName"></h2>
+<div class="price" id="pPrice"></div>
+<p id="pDesc"></p><button class="buy" onclick="buyProduct()">Comprar no WhatsApp</button>
 
-<div class="produto">
-<img src="https://via.placeholder.com/300">
-<h3>Nike Air Force</h3>
-<p class="preco">R$399,90</p>
-<button onclick="comprar('Nike Air Force')">Comprar</button>
+<h3>Avaliações</h3><div class="review">⭐⭐⭐⭐⭐ Muito bom</div>
+<div class="review">⭐⭐⭐⭐ Produto excelente</div>
+<div class="review">⭐⭐⭐⭐⭐ Chegou rápido</div></div></div></div><script>
+
+const products=[
+{
+name:"Nike Air Force",
+price:399,
+category:"tenis",
+img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff",
+desc:"Tênis Nike clássico muito confortável"
+},
+{
+name:"Adidas Forum",
+price:349,
+category:"tenis",
+img:"https://images.unsplash.com/photo-1519741497674-611481863552",
+desc:"Modelo Adidas streetwear"
+},
+{
+name:"Camiseta Oversized",
+price:89,
+category:"roupa",
+img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab",
+desc:"Camiseta estilo street"
+},
+{
+name:"Moletom Street",
+price:179,
+category:"roupa",
+img:"https://images.unsplash.com/photo-1520975922284-8b456906c813",
+desc:"Moletom confortável"
+}
+]
+
+let currentProduct=null
+
+function render(list){
+
+const container=document.getElementById("products")
+
+container.innerHTML=""
+
+list.forEach((p,i)=>{
+
+container.innerHTML+=`
+
+<div class="card">
+<img src="${p.img}">
+
+<div class="card-content">
+
+<h4>${p.name}</h4>
+<div class="price">R$${p.price}</div>
+
+<div class="buttons">
+
+<button class="details" onclick="openProduct(${i})">Ver</button>
+
+<button class="buy" onclick="buy('${p.name}')">Comprar</button>
+
 </div>
 
-<div class="produto">
-<img src="https://via.placeholder.com/300">
-<h3>Camiseta Street</h3>
-<p class="preco">R$89,90</p>
-<button onclick="comprar('Camiseta Street')">Comprar</button>
 </div>
 
-<div class="produto">
-<img src="https://via.placeholder.com/300">
-<h3>Moletom Oversized</h3>
-<p class="preco">R$179,90</p>
-<button onclick="comprar('Moletom Oversized')">Comprar</button>
 </div>
 
-</section>
+`
 
-<footer>
-<p>© 2026 Byakuran Shop</p>
-</footer>
+})
 
-<script>
+}
 
-function comprar(produto){
+function filter(cat){
+
+if(cat==="all"){
+render(products)
+return
+}
+
+render(products.filter(p=>p.category===cat))
+
+}
+
+function openProduct(i){
+
+const p=products[i]
+
+currentProduct=p
+
+
+
+document.getElementById("pName").innerText=p.name
+
+document.getElementById("pPrice").innerText="R$"+p.price
+
+document.getElementById("pImg").src=p.img
+
+document.getElementById("pDesc").innerText=p.desc
+
+
+document.getElementById("productPage").style.display="block"
+
+}
+
+function closeProduct(){
+
+document.getElementById("productPage").style.display="none"
+
+}
+
+function buy(name){
 
 let numero='5511959140350'
 
-let mensagem=`Olá, quero comprar: ${produto}`
+let msg=`Olá, quero comprar: ${name}`
 
-let link=`https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`
+let url=`https://wa.me/${numero}?text=${encodeURIComponent(msg)}`
 
-window.open(link)
+window.open(url)
 
 }
 
-</script>
+function buyProduct(){
 
-</body>
-  </html>
+buy(currentProduct.name)
+
+}
+
+render(products)
+
+</script></body>
+                                         </html>
